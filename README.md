@@ -34,6 +34,7 @@
 │                     KINTARO v1.1.0-pure-go                        │
 │  • Strict int64 Budget & TX-CAP   • Surgical Kill-Switch L0→L1→L2 │
 │  • 113 µs P50 / 248 µs P99 RAM    • 171 B StateSeal + Ed25519     │
+│  • Ports: :19470 Radar/Kill  :19472 MCP  :19473 Stripe Webhooks  │
 └───────────────────────────────────────────────────────────────────┘
              │
              ▼  Only verified, within-cap calls pass
@@ -48,7 +49,7 @@ Autonomous AI agents connected to payment rails can loop, hallucinate, or drain 
 - **Zero Cloud & Hardened Loopback**: binds strictly to `127.0.0.1` (`0` outbound telemetry, `PR_SET_DUMPABLE=0`, `0600` secret file permissions, non-loopback rejected with exit code `2`).
 - **Pure Integer Accounting**: strict `int64` minor-unit budgets (`-budget-minor`, `TX-CAP`) with zero `float64` rounding drift.
 - **Offline Cryptographic Forensics**: canonical `171 B StateSeal`, `Ed25519` signatures, `SHA-256` hash chains, Merkle inclusion proofs, and deterministic 1-byte tamper detection (`EXIT 1` in CLI and offline Web Crypto verifier).
-- **Global & Frugal by Design**: 4 embedded CLI locales (`en`, `fr`, `ja`, `zh`), 11 website languages (including RTL Arabic), engineered and stress-tested locally on modest hardware.
+- **Global & Frugal by Design**: 4 embedded CLI locales (`en`, `fr`, `ja`, `zh`), 10 LTR website languages, engineered and stress-tested locally on modest hardware.
 
 ---
 
@@ -74,7 +75,7 @@ kintaro verify -mode full-audit ledger.jsonl
 | **KINTARO Go (`v1.1.0-pure-go`)** | **Official Reference Release** | Static Pure Go (`CGO_ENABLED=0`, ~9.0 MB), `0` external deps, 11 Go modules, Linux `amd64` & macOS `arm64`, SHA-256 sealed. |
 | **KINTARO Rust (`0.1.0-rs-mirror`)** | **Parallel Mirror & Open Challenge** | Pure Rust (`std` only, `0` external crates), built for cross-verification and behavioral parity under `#KintaroRust`. |
 
-> **Transparency note:** All published latency figures come from local reproducible runs on our own hardware (`~10–11.4 ms` durable `fsync` on consumer SSD; `< 0.45 ms` on enterprise NVMe PLP). No third-party audit is claimed yet—independent verification and limit-hunting are open via `#KintaroChallenge`, `#KintaroRust`, and the opt-in **KINTARO 40** registry (`0/40` claimed).
+> **Transparency note:** All published latency figures come from local reproducible runs on our own hardware (`12.8–13.8 ms P50` durable `fsync` on consumer SSD; `< 0.45 ms` on enterprise NVMe PLP). No third-party audit is claimed yet—independent verification and limit-hunting are open via `#KintaroChallenge`, `#KintaroRust`, and the opt-in **KINTARO 40** registry (`0/40` claimed).
 
 ---
 
